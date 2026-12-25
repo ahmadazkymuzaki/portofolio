@@ -84,11 +84,12 @@
     <script type="application/ld+json">{!! json_encode($schemaData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
   @endif
 
+  @include('portfolio.partials.motion-head')
   <script src="{{ asset('portfolio/portfolio.js') }}?v={{ filemtime(public_path('portfolio/portfolio.js')) }}" defer></script>
 </head>
 <body>
   <a href="#mainContent" class="skip-link">Skip to main content</a>
-  <div id="cursorFollower" class="cursor-follower" aria-hidden="true"></div>
+  <div class="page-backdrop" aria-hidden="true"><div class="page-backdrop-marks" data-backdrop></div></div>
 
   @if($isPreview)
     <div role="region" aria-label="Draft Preview Mode Banner" style="background:#0369a1;color:#ffffff;padding:10px 20px;font-size:0.82rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #38bdf8;">
@@ -191,7 +192,7 @@
       <div class="container">
         <div class="hero-frame">
           <div class="hero-main-col">
-            <div>
+            <div data-drift="0.05">
               <div class="founder-status-line mono">
                 <span class="status-role-badge">
                   <span class="status-dot" aria-hidden="true"></span>
@@ -201,8 +202,8 @@
               </div>
 
               <h1 class="hero-h1">
-                <span style="display:block;">{{ $profile->personal_headline }}</span>
-                <span>{{ $profile->headline_second_line }} </span><span class="accent-word">{{ $profile->headline_accent }}</span>
+                <span class="hero-line">{{ $profile->personal_headline }}</span>
+                <span class="hero-line"><span>{{ $profile->headline_second_line }} </span><span class="accent-word">{{ $profile->headline_accent }}</span></span>
               </h1>
 
               <p class="hero-subheadline">{{ $profile->short_bio }}</p>
@@ -224,11 +225,12 @@
           </div>
 
           <div class="hero-portrait-col">
-            <div id="heroReticleBox" class="reticle-box">
-              <div class="portrait-aspect">
+            <div id="heroReticleBox" class="reticle-box" data-drift="-0.1">
+              <div class="portrait-aspect" data-parallax-frame>
                 @if($profile->photo)
                   <img
                     src="{{ $profile->photo->url }}"
+                    @if($profile->photo->srcset) srcset="{{ $profile->photo->srcset }}" sizes="(max-width: 760px) 300px, 360px" @endif
                     alt="{{ $profile->photo->alt_text ?: $profile->full_name }}"
                     width="440"
                     height="550"
@@ -285,15 +287,15 @@
     <!-- B. ABOUT ME -->
     @if(! $aboutSec || $aboutSec->is_visible)
       <section id="about" class="section-block">
-        <div class="container reveal-block">
+        <div class="container">
           <div class="about-grid">
             <div>
-              <span class="section-index-label mono">{{ optional($aboutSec)->section_label ?: '01 / ABOUT ME' }}</span>
-              <h2 class="section-title">{{ optional($aboutSec)->heading ?: 'More Than Just a Developer.' }}</h2>
+              <span class="section-index-label mono" data-reveal>{{ optional($aboutSec)->section_label ?: '01 / ABOUT ME' }}</span>
+              <h2 class="section-title" data-split="title">{{ optional($aboutSec)->heading ?: 'More Than Just a Developer.' }}</h2>
               @if(count($profile->positioning_array) > 0)
                 <ul class="positioning-list" aria-label="Personal Positioning">
                   @foreach($profile->positioning_array as $idx => $pos)
-                    <li>
+                    <li data-reveal>
                       <span>{{ $pos }}</span>
                       <span class="mono">{{ str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
                     </li>
@@ -303,7 +305,7 @@
             </div>
 
             <div>
-              <div class="narrative-prose">
+              <div class="narrative-prose" data-reveal-children>
                 @if(optional($aboutSec)->description)
                   {!! $aboutSec->description !!}
                 @elseif($profile->full_bio)
@@ -314,7 +316,7 @@
               </div>
 
               @if(is_array(optional($aboutSec)->structured_items) && count($aboutSec->structured_items) > 0)
-                <div class="about-pillars">
+                <div class="about-pillars" data-reveal-children>
                   @foreach($aboutSec->structured_items as $pillar)
                     <div>
                       <h3 style="font-size:1rem;font-weight:800;margin-bottom:6px;">{{ $pillar['title'] ?? '' }}</h3>
@@ -333,18 +335,18 @@
     @if($journeys->isNotEmpty())
       @php $defaultJIdx = $journeys->count() - 1; @endphp
       <section id="journey" class="section-block">
-        <div class="container reveal-block">
+        <div class="container">
           <div class="journey-header-row">
             <div>
-              <span class="section-index-label mono">02 / MY JOURNEY</span>
-              <h2 class="section-title">A Non-Linear Path Into Technology.</h2>
+              <span class="section-index-label mono" data-reveal>02 / MY JOURNEY</span>
+              <h2 class="section-title" data-split="title">A Non-Linear Path Into Technology.</h2>
             </div>
             <p style="max-width:46ch;font-size:0.86rem;color:var(--text-secondary);">
               Kerangka waktu perjalanan pendidikan, eksplorasi mandiri, dan pembangunan produk yang dikelola langsung melalui CMS.
             </p>
           </div>
 
-          <div class="timeline-tabs" role="tablist" aria-label="Timeline Periods" style="--journey-cols: {{ min(4, max(1, $journeys->count())) }};">
+          <div class="timeline-tabs" data-reveal role="tablist" aria-label="Timeline Periods" style="--journey-cols: {{ min(4, max(1, $journeys->count())) }};">
             @foreach($journeys as $idx => $j)
               <button
                 type="button"
@@ -367,7 +369,7 @@
           </div>
 
           <div class="timeline-layout">
-            <div>
+            <div data-reveal>
               @foreach($journeys as $idx => $j)
                 <div
                   id="jpanel-{{ $idx }}"
@@ -390,9 +392,9 @@
               @endforeach
             </div>
 
-            <div class="timeline-vertical-track" aria-label="Chronological Summary">
+            <div class="timeline-vertical-track" data-timeline aria-label="Chronological Summary">
               @foreach($journeys as $idx => $j)
-                <div data-journey-node="{{ $idx }}" class="track-node {{ $idx === $defaultJIdx ? 'is-current' : '' }}">
+                <div data-reveal data-journey-node="{{ $idx }}" class="track-node {{ $idx === $defaultJIdx ? 'is-current' : '' }}">
                   <div class="mono" style="font-size:0.76rem;color:var(--accent-text);">{{ $j->year_range }}</div>
                   <div style="font-weight:700;margin-bottom:4px;">{{ $j->title }}</div>
                   <p style="font-size:0.86rem;color:var(--text-secondary);">{{ $j->bullet_points[0] ?? '' }}</p>
@@ -407,16 +409,16 @@
     <!-- D. WHAT I DO -->
     @if($whatIDoSec && $whatIDoSec->is_visible && is_array($whatIDoSec->structured_items))
       <section id="expertise" class="section-block">
-        <div class="container reveal-block">
-          <span class="section-index-label mono">{{ $whatIDoSec->section_label }}</span>
-          <h2 class="section-title">{{ $whatIDoSec->heading }}</h2>
+        <div class="container">
+          <span class="section-index-label mono" data-reveal>{{ $whatIDoSec->section_label }}</span>
+          <h2 class="section-title" data-split="title">{{ $whatIDoSec->heading }}</h2>
           @if($whatIDoSec->subtitle)
             <p style="max-width:60ch;color:var(--text-secondary);margin-top:10px;">{{ $whatIDoSec->subtitle }}</p>
           @endif
 
           <div class="domains-matrix">
             @foreach($whatIDoSec->structured_items as $idx => $dom)
-              <article class="domain-cell">
+              <article class="domain-cell" data-reveal>
                 <span class="mono" style="font-size:0.78rem;color:var(--accent-text);">{{ $dom['index'] ?? str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
                 <h3 style="font-size:1.35rem;font-weight:800;margin:8px 0 10px;">{{ $dom['title'] ?? '' }}</h3>
                 <p style="font-size:0.92rem;color:var(--text-secondary);">{{ $dom['summary'] ?? ($dom['detail'] ?? '') }}</p>
@@ -437,13 +439,13 @@
     <!-- E. FEATURED PROJECTS -->
     @if($projects->isNotEmpty())
       <section id="projects" class="section-block">
-        <div class="container reveal-block">
+        <div class="container">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;">
             <div>
-              <span class="section-index-label mono">04 / FEATURED PROJECTS</span>
-              <h2 class="section-title">Systems, SaaS &amp; Network Platforms.</h2>
+              <span class="section-index-label mono" data-reveal>04 / FEATURED PROJECTS</span>
+              <h2 class="section-title" data-split="title">Systems, SaaS &amp; Network Platforms.</h2>
             </div>
-            <p style="max-width:48ch;font-size:0.9rem;color:var(--text-secondary);">
+            <p style="max-width:40ch;font-size:0.9rem;color:var(--text-secondary);">
               Showcase proyek perangkat lunak, layanan digital, serta sistem otomasi jaringan yang terhubung langsung dengan database CMS.
             </p>
           </div>
@@ -460,17 +462,18 @@
                   : route('portfolio.project.show', $proj->slug);
               @endphp
               <article class="project-row">
-                <div class="project-num mono">{{ $numStr }}</div>
-                <div class="project-preview-box">
+                <div class="project-num mono" data-reveal>{{ $numStr }}</div>
+                <div class="project-preview-box" data-reveal="wipe" data-parallax-frame="{{ $proj->featuredMedia ? 'photo' : 'drawing' }}">
                   <img
                     src="{{ $imgSrc }}"
+                    @if(optional($proj->featuredMedia)->srcset) srcset="{{ $proj->featuredMedia->srcset }}" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 80vw, 340px" @endif
                     alt="Pratinjau proyek {{ $proj->title }}"
                     width="560"
                     height="340"
                     loading="lazy"
                   />
                 </div>
-                <div class="project-content-col">
+                <div class="project-content-col" data-reveal>
                   <div class="project-top-meta">
                     <span class="mono" style="font-size:0.76rem;color:var(--text-secondary);">
                       {{ $proj->category }}
@@ -514,9 +517,9 @@
     <!-- F. TECHNOLOGY STACK -->
     @if($skillCategories->isNotEmpty())
       <section id="stack" class="section-block">
-        <div class="container reveal-block">
-          <span class="section-index-label mono">05 / TECHNOLOGY STACK</span>
-          <h2 class="section-title">Tools, Languages &amp; Infrastructure.</h2>
+        <div class="container">
+          <span class="section-index-label mono" data-reveal>05 / TECHNOLOGY STACK</span>
+          <h2 class="section-title" data-split="title">Tools, Languages &amp; Infrastructure.</h2>
           <p style="max-width:60ch;color:var(--text-secondary);margin-top:10px;">
             Teknologi yang digunakan dan dieksplorasi dalam pengembangan perangkat lunak, basis data, virtualisasi server, serta perangkat jaringan optik.
           </p>
@@ -538,7 +541,7 @@
                 </div>
                 <ul class="tech-items-flow">
                   @foreach($cat->skills as $sk)
-                    <li class="tech-word">
+                    <li class="tech-word" data-reveal>
                       @if($sk->iconMedia)
                         <img src="{{ $sk->iconMedia->url }}" alt="" width="22" height="22" style="width:22px;height:22px;object-fit:contain;" />
                       @endif
@@ -557,9 +560,9 @@
     <!-- G. BEYOND TECHNOLOGY -->
     @if($beyondSec && $beyondSec->is_visible)
       <section id="beyond" class="section-block">
-        <div class="container reveal-block">
-          <span class="section-index-label mono">{{ $beyondSec->section_label }}</span>
-          <h2 class="section-title">{{ $beyondSec->heading }}</h2>
+        <div class="container">
+          <span class="section-index-label mono" data-reveal>{{ $beyondSec->section_label }}</span>
+          <h2 class="section-title" data-split="title">{{ $beyondSec->heading }}</h2>
           @if($beyondSec->subtitle)
             <p style="max-width:58ch;color:var(--text-secondary);margin-top:10px;">{{ $beyondSec->subtitle }}</p>
           @endif
@@ -572,7 +575,7 @@
               @if(is_array($beyondSec->structured_items))
                 <ul class="interests-list">
                   @foreach($beyondSec->structured_items as $idx => $interest)
-                    <li>
+                    <li data-reveal>
                       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
                         <strong style="font-size:1.02rem;">{{ $interest['title'] ?? '' }}</strong>
                         <span class="mono" style="font-size:0.75rem;color:var(--accent-text);">0{{ $idx + 1 }}</span>
@@ -588,9 +591,9 @@
               @if($beyondMedia->isNotEmpty())
                 <div class="gallery-grid">
                   @foreach($beyondMedia as $m)
-                    <figure class="gallery-item">
-                      <div class="gallery-img-box">
-                        <img src="{{ $m->url }}" alt="{{ $m->alt_text ?: $m->title }}" width="640" height="400" loading="lazy" />
+                    <figure class="gallery-item" data-reveal>
+                      <div class="gallery-img-box" data-parallax-frame>
+                        <img src="{{ $m->url }}" @if($m->srcset) srcset="{{ $m->srcset }}" sizes="{{ $loop->first ? '(max-width: 920px) 100vw, 680px' : '(max-width: 580px) 100vw, (max-width: 920px) 50vw, 330px' }}" @endif alt="{{ $m->alt_text ?: $m->title }}" width="640" height="400" loading="lazy" />
                       </div>
                       <figcaption style="padding:14px 16px;">
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
@@ -598,7 +601,7 @@
                           <button
                             type="button"
                             class="btn btn-compact"
-                            data-lightbox-src="{{ $m->url }}"
+                            data-lightbox-src="{{ $m->large_url }}"
                             data-lightbox-title="{{ $m->title }}"
                             data-lightbox-alt="{{ $m->alt_text ?: $m->title }}"
                             data-lightbox-caption="{{ $m->alt_text }}"
@@ -628,11 +631,11 @@
     <!-- H. PERSONAL PHILOSOPHY -->
     @if($philSec && $philSec->is_visible)
       <section id="philosophy" class="section-block">
-        <div class="container reveal-block">
+        <div class="container">
           <div class="philosophy-box">
-            <span class="section-index-label mono">{{ $philSec->section_label }}</span>
-            <h2 class="philosophy-headline">{{ $philSec->heading }}</h2>
-            <div class="philosophy-quote">
+            <span class="section-index-label mono" data-reveal>{{ $philSec->section_label }}</span>
+            <h2 class="philosophy-headline" data-split="title">{{ $philSec->heading }}</h2>
+            <div class="philosophy-quote" data-split="scroll">
               {!! $philSec->description !!}
             </div>
           </div>
@@ -643,9 +646,9 @@
     <!-- I. CONTACT -->
     @if($contactSec && $contactSec->is_visible)
       <section id="contact" class="section-block">
-        <div class="container reveal-block">
-          <span class="section-index-label mono">{{ $contactSec->section_label }}</span>
-          <h2 class="section-title">{{ $contactSec->heading }}</h2>
+        <div class="container">
+          <span class="section-index-label mono" data-reveal>{{ $contactSec->section_label }}</span>
+          <h2 class="section-title" data-split="title">{{ $contactSec->heading }}</h2>
           @if($contactSec->subtitle)
             <p style="max-width:64ch;color:var(--text-secondary);margin-top:12px;">{{ $contactSec->subtitle }}</p>
           @endif
@@ -655,7 +658,7 @@
               @if($socialLinks->isNotEmpty())
                 <div class="channels-table">
                   @foreach($socialLinks as $soc)
-                    <div class="channel-row">
+                    <div class="channel-row" data-reveal>
                       <div>
                         <div class="mono" style="font-size:0.74rem;color:var(--text-secondary);">{{ strtoupper($soc->platform) }}</div>
                         <div style="font-weight:700;font-size:0.95rem;">{{ $soc->display_value ?: $soc->url }}</div>
@@ -680,7 +683,7 @@
               @endif
             </div>
 
-            <div class="panel-form">
+            <div class="panel-form" data-reveal>
               <span class="mono" style="font-size:0.75rem;color:var(--accent-text);">COLLABORATION &amp; VENTURES</span>
               <h3 style="font-size:1.3rem;font-weight:800;margin:8px 0 12px;">{{ $profile->company_name ?: 'MediaTech Digital' }}</h3>
               <p style="font-size:0.92rem;color:var(--text-secondary);margin-bottom:18px;">

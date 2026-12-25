@@ -27,10 +27,12 @@
 
   <link rel="icon" href="{{ $faviconUrl }}" />
   <link rel="stylesheet" href="{{ asset('portfolio/styles.css') }}?v={{ filemtime(public_path('portfolio/styles.css')) }}" />
+  @include('portfolio.partials.motion-head')
   <script src="{{ asset('portfolio/portfolio.js') }}?v={{ filemtime(public_path('portfolio/portfolio.js')) }}" defer></script>
 </head>
 <body>
   <a href="#projectMain" class="skip-link">Skip to project details</a>
+  <div class="page-backdrop" aria-hidden="true"><div class="page-backdrop-marks" data-backdrop></div></div>
 
   @if($isPreview)
     <div role="region" aria-label="Project Draft Preview Banner" style="background:#0369a1;color:#ffffff;padding:10px 20px;font-size:0.82rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
@@ -98,7 +100,7 @@
       </div>
 
       <div style="border:1px solid var(--border-grid);background:var(--bg-panel);overflow:hidden;margin-bottom:36px;">
-        <img src="{{ $coverUrl }}" alt="{{ $project->title }}" width="960" height="580" fetchpriority="high" style="width:100%;height:auto;display:block;" />
+        <img src="{{ $coverUrl }}" @if(optional($project->featuredMedia)->srcset) srcset="{{ $project->featuredMedia->srcset }}" sizes="(max-width: 980px) 100vw, 932px" @endif alt="{{ $project->title }}" width="960" height="580" fetchpriority="high" style="width:100%;height:auto;display:block;" />
       </div>
 
       <div class="about-grid">
@@ -127,7 +129,7 @@
 
         <div class="space-y-6">
           @if($project->full_description)
-            <div class="narrative-prose">
+            <div class="narrative-prose" data-reveal-children>
               @foreach(array_filter(preg_split('/\r\n\r\n|\n\n/', $project->full_description)) as $para)
                 <p>{{ trim($para) }}</p>
               @endforeach
@@ -155,9 +157,9 @@
           <div class="gallery-grid">
             @foreach($project->galleryImages as $gImg)
               @if($gImg->media)
-                <figure class="gallery-item" style="grid-column:span 1;">
-                  <div class="gallery-img-box">
-                    <img src="{{ $gImg->media->url }}" alt="{{ $gImg->caption ?: $project->title }}" width="640" height="400" loading="lazy" />
+                <figure class="gallery-item" data-reveal style="grid-column:span 1;">
+                  <div class="gallery-img-box" data-parallax-frame>
+                    <img src="{{ $gImg->media->url }}" @if($gImg->media->srcset) srcset="{{ $gImg->media->srcset }}" sizes="(max-width: 580px) 100vw, 460px" @endif alt="{{ $gImg->caption ?: $project->title }}" width="640" height="400" loading="lazy" />
                   </div>
                 </figure>
               @endif

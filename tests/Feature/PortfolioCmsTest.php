@@ -179,6 +179,35 @@ class PortfolioCmsTest extends TestCase
         $this->get('/')->assertSee('https://github.com/azkymuzaki');
     }
 
+    public function test_uploaded_photo_gets_smaller_copies_that_are_served_and_cleaned_up(): void
+    {
+        if (! \App\Services\ImageVariantService::isAvailable()) {
+            $this->markTestSkipped('GD with WebP support is not enabled.');
+        }
+
+        Storage::fake('public');
+        $this->actingAs($this->admin);
+
+        $this->post('/admin/media', [
+            'files' => [UploadedFile::fake()->image('forest.jpg', 1200, 1600)],
+        ])->assertRedirect('/admin/media');
+
+        $media = Media::firstOrFail();
+        $disk = Storage::disk('public');
+        $disk->assertExists([$media->path, $media->variantPath(480), $media->variantPath(960)]);
+        $disk->assertMissing($media->variantPath(1600));
+        $this->assertSame([480, 640], array_slice(getimagesize($disk->path($media->variantPath(480))), 0, 2));
+
+        $this->get('/')->assertSee(basename($media->variantPath(480)) . ' 480w', false);
+
+        $disk->delete($media->variantPath(480));
+        $this->artisan('media:optimize')->assertExitCode(0);
+        $disk->assertExists($media->variantPath(480));
+
+        $this->delete("/admin/media/{$media->id}", ['force' => 1]);
+        $this->assertSame([], $disk->allFiles());
+    }
+
     public function test_media_upload_svg_sanitization_and_reference_deletion_guard(): void
     {
         Storage::fake('public');

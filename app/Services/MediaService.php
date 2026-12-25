@@ -102,6 +102,8 @@ class MediaService
             'uploaded_by' => Auth::id(),
         ]);
 
+        ImageVariantService::generate($media);
+
         ActivityLog::record('uploaded', 'Media Library', "Uploaded media file: {$media->original_name}", $media);
 
         return $media;

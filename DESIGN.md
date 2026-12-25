@@ -3,8 +3,8 @@
 ## 1. Brand Identity & Positioning
 - **Name**: Ahmad Azky Muzaki
 - **Positioning**: Technology Entrepreneur, Founder & CEO of MediaTech Digital, Software & System Developer, Network Infrastructure Enthusiast, IT Student (ITTS), Alumni Teknik Mesin SMKN Jateng Purbalingga (2023).
-- **Design Read**: Personal branding platform and founder portfolio for Ahmad Azky Muzaki in a Swiss dark editorial founder style, dial `ENERGY 2 / RHYTHM 3 / MOTION 2`.
-- **Dial**: `ENERGY 2 / RHYTHM 3 / MOTION 2`
+- **Design Read**: Personal branding platform and founder portfolio for Ahmad Azky Muzaki in a Swiss dark editorial founder style, dial `ENERGY 2 / RHYTHM 3 / MOTION 3`.
+- **Dial**: `ENERGY 2 / RHYTHM 3 / MOTION 3`
 
 ## 2. Page Structure (9 Distinct Editorial Sections, RHYTHM 3)
 Setiap bagian menggunakan komposisi yang berbeda agar tidak jatuh ke pola kartu berulang:
@@ -42,3 +42,10 @@ Mengacu pada arahan *Deep Black / Charcoal*, *Off White*, *Muted Gray*, dan satu
 - **Why a Typographic Wall for the Technology Stack?** Menampilkan 18 teknologi lintas bahasa, database, hingga perangkat keras OLT/MikroTik secara ringkas dan mudah dipindai tanpa kotak ikon berulang.
 - **Why custom technical system schematics as project previews?** Mewakili arsitektur nyata *MediaTech Billing*, *Fiber Mapping*, dan *OLT Monitoring* secara relevan sebelum tangkapan layar asli diunggah pemilik.
 - **Why a square sun/crescent geometric icon for the header theme toggle?** Menggantikan tombol teks utilitas agar header publik bersih dari tautan internal admin namun tetap memberi sinyal fungsi ganti tema yang universal.
+
+## 6. Motion System (MOTION 3)
+- **Scroll halus**: Lenis hanya untuk pengguna mouse. Layar sentuh memakai scroll bawaan perangkat.
+- **Kemunculan bertahap**: `data-reveal` (naik), `data-reveal="wipe"` (terbuka dari samping), `data-split="title"` (judul per kata), `data-split="scroll"` (kalimat menyala mengikuti scroll).
+- **Parallax**: `data-drift` untuk lapisan hero, `data-parallax-frame` untuk gambar di dalam bingkai, `data-backdrop` untuk tanda registrasi di latar.
+- **Kursor**: cahaya aksen dan cincin yang mengikuti kursor, hanya untuk pengguna mouse.
+- **Batas aman**: semua gerak bergantung pada class `motion` di `<html>`. Class itu tidak dipasang untuk pengunjung yang memilih *reduced motion*, dan dilepas otomatis bila `portfolio.js` gagal dimuat.

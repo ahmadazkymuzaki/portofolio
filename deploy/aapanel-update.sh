@@ -64,6 +64,7 @@ fi
 git pull origin main
 "$PHP_BIN" "$COMPOSER_PHAR" install --no-dev --optimize-autoloader --no-interaction
 "$PHP_BIN" artisan migrate --force
+"$PHP_BIN" artisan media:optimize || echo "[WARN] Photo optimization skipped, original photos are still served."
 "$PHP_BIN" artisan optimize:clear
 "$PHP_BIN" artisan config:cache
 "$PHP_BIN" artisan route:cache
