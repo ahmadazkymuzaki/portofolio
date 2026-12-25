@@ -52,7 +52,28 @@
       </a>
       <div class="header-actions">
         <a href="{{ route('portfolio.home') }}#projects" class="btn btn-compact mono">Back to Portfolio</a>
-        <button type="button" id="btnThemeSwitch" class="btn btn-compact mono">Theme: {{ ucfirst($theme) }}</button>
+        <button
+          type="button"
+          id="btnThemeSwitch"
+          class="btn theme-icon-btn"
+          aria-label="Switch color theme"
+          title="Switch color theme"
+        >
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <line x1="12" y1="2" x2="12" y2="4.5" />
+            <line x1="12" y1="19.5" x2="12" y2="22" />
+            <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+            <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+            <line x1="2" y1="12" x2="4.5" y2="12" />
+            <line x1="19.5" y1="12" x2="22" y2="12" />
+            <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+            <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+          </svg>
+        </button>
       </div>
     </div>
   </header>

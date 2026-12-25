@@ -234,10 +234,10 @@ input[type="file"],
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 8px 8px;
+  padding: 8px 11px;
   text-decoration: none;
   color: var(--text-secondary);
-  font-size: 0.73rem;
+  font-size: 0.76rem;
   font-weight: 600;
   white-space: nowrap;
   border-bottom: 2px solid transparent;
@@ -256,6 +256,27 @@ input[type="file"],
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.theme-icon-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.theme-icon-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+html[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+html[data-theme="light"] .theme-icon-sun {
+  display: none;
 }
 
 /* Buttons: 44px minimum tap target, sharp Swiss 4px radius */

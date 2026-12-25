@@ -9,34 +9,38 @@
   let lastTriggerEl = null;
 
   document.addEventListener("DOMContentLoaded", function () {
-    // 1. Theme Toggle
+    // 1. Theme Toggle (Icon-only control with localStorage persistence)
+    const rootEl = document.documentElement;
+    try {
+      const savedTheme = localStorage.getItem("azky_theme_pref");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        rootEl.setAttribute("data-theme", savedTheme);
+      }
+    } catch (e) {}
+
     const themeBtn = document.getElementById("btnThemeSwitch");
     if (themeBtn) {
+      const syncAria = function () {
+        const current = rootEl.getAttribute("data-theme") === "light" ? "light" : "dark";
+        const label = current === "dark" ? "Switch to light theme" : "Switch to dark theme";
+        themeBtn.setAttribute("aria-label", label);
+        themeBtn.setAttribute("title", label);
+      };
+      syncAria();
+
       themeBtn.addEventListener("click", function () {
-        const root = document.documentElement;
-        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        root.setAttribute("data-theme", next);
-        this.textContent = next === "dark" ? "Theme: Dark" : "Theme: Light";
+        const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        rootEl.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem("azky_theme_pref", next);
+        } catch (e) {}
+        syncAria();
       });
     }
 
-    // 2. Motion Toggle
-    const motionBtn = document.getElementById("btnMotionSwitch");
     const cursorEl = document.getElementById("cursorFollower");
-    if (motionBtn) {
-      if (motionPaused) {
-        motionBtn.setAttribute("aria-pressed", "true");
-        motionBtn.textContent = "Motion: Off";
-        if (cursorEl) cursorEl.classList.add("hidden-motion");
-      }
-      motionBtn.addEventListener("click", function () {
-        motionPaused = !motionPaused;
-        this.setAttribute("aria-pressed", String(motionPaused));
-        this.textContent = motionPaused ? "Motion: Off" : "Motion: On";
-        const reticle = document.getElementById("heroReticleBox");
-        if (motionPaused && reticle) reticle.style.transform = "translate3d(0,0,0)";
-        if (cursorEl) cursorEl.classList.toggle("hidden-motion", motionPaused);
-      });
+    if (motionPaused && cursorEl) {
+      cursorEl.classList.add("hidden-motion");
     }
 
     // 3. Mobile Navigation

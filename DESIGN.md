@@ -41,3 +41,4 @@ Mengacu pada arahan *Deep Black / Charcoal*, *Off White*, *Muted Gray*, dan satu
 - **Why `1px` shared-border grids instead of floating shadowed cards?** Menghindari penumpukan kartu di setiap bagian sehingga halaman terasa kokoh dan dirancang secara arsitektural.
 - **Why a Typographic Wall for the Technology Stack?** Menampilkan 18 teknologi lintas bahasa, database, hingga perangkat keras OLT/MikroTik secara ringkas dan mudah dipindai tanpa kotak ikon berulang.
 - **Why custom technical system schematics as project previews?** Mewakili arsitektur nyata *MediaTech Billing*, *Fiber Mapping*, dan *OLT Monitoring* secara relevan sebelum tangkapan layar asli diunggah pemilik.
+- **Why a square sun/crescent geometric icon for the header theme toggle?** Menggantikan tombol teks utilitas agar header publik bersih dari tautan internal admin namun tetap memberi sinyal fungsi ganti tema yang universal.
