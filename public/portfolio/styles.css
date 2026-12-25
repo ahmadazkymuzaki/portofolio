@@ -258,16 +258,19 @@ input[type="file"],
   gap: 8px;
 }
 
-.theme-icon-btn {
+.btn.theme-icon-btn {
   width: 44px;
   height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   flex-shrink: 0;
 }
 
-.theme-icon-btn svg {
-  width: 18px;
-  height: 18px;
+.btn.theme-icon-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
   display: block;
 }
 
