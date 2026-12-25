@@ -14,11 +14,21 @@ use Illuminate\Validation\Rule;
 
 class AppearanceController extends Controller
 {
+    private const PHOTO_MIMES = ['image/jpeg', 'image/png', 'image/webp'];
+
     public function edit()
     {
         $settings = SiteSetting::with(['logoMedia', 'faviconMedia'])->firstOrCreate(['id' => 1]);
         $profile = Profile::with('photo')->firstOrFail();
-        $mediaItems = Media::orderByDesc('created_at')->limit(50)->get();
+        $mediaItems = Media::whereIn('mime_type', self::PHOTO_MIMES)->orderByDesc('created_at')->limit(50)->get();
+
+        // A photo in use must stay selectable even when it is older than the latest 50.
+        foreach (array_keys(SiteSetting::PHOTO_SECTIONS) as $section) {
+            if ($photo = $settings->sectionPhoto($section)) {
+                $mediaItems->push($photo['media']);
+            }
+        }
+        $mediaItems = $mediaItems->unique('id');
 
         $previewUrl = URL::temporarySignedRoute('portfolio.preview', now()->addMinutes(60));
 
@@ -30,7 +40,15 @@ class AppearanceController extends Controller
         $settings = SiteSetting::firstOrCreate(['id' => 1]);
         $profile = Profile::firstOrFail();
 
-        $validated = $request->validate([
+        $photoRules = [];
+        foreach (array_keys(SiteSetting::PHOTO_SECTIONS) as $section) {
+            $photoRules["{$section}_bg_media_id"] = ['nullable', Rule::exists('media', 'id')->whereIn('mime_type', self::PHOTO_MIMES)];
+            $photoRules["{$section}_bg_upload"] = ['nullable', 'file', 'mimetypes:' . implode(',', self::PHOTO_MIMES), 'max:20480'];
+            $photoRules["{$section}_bg_dim"] = ['sometimes', 'required', 'integer', 'between:20,80'];
+            $photoRules["{$section}_bg_position"] = ['sometimes', 'required', Rule::in(SiteSetting::PHOTO_POSITIONS)];
+        }
+
+        $validated = $request->validate($photoRules + [
             'primary_accent' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'accent_preset' => ['required', Rule::in(['electric-blue', 'burnt-orange', 'custom'])],
             'background_color' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
@@ -57,6 +75,14 @@ class AppearanceController extends Controller
         if ($request->hasFile('profile_upload')) {
             $profImg = MediaService::storeUploadedImage($request->file('profile_upload'), 'Profile Portrait', $profile->full_name, 'profile');
             $profile->update(['profile_media_id' => $profImg->id]);
+        }
+
+        foreach (SiteSetting::PHOTO_SECTIONS as $section => $label) {
+            if ($request->hasFile("{$section}_bg_upload")) {
+                $photo = MediaService::storeUploadedImage($request->file("{$section}_bg_upload"), "{$label} Background", null, 'backdrop');
+                $validated["{$section}_bg_media_id"] = $photo->id;
+            }
+            unset($validated["{$section}_bg_upload"]);
         }
 
         if ($validated['accent_preset'] === 'electric-blue') {

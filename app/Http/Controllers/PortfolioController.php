@@ -91,7 +91,7 @@ class PortfolioController extends Controller
 
     private function renderPortfolio(bool $isPreview)
     {
-        $siteSettings = SiteSetting::with(['logoMedia', 'faviconMedia'])->first() ?? new SiteSetting([
+        $siteSettings = SiteSetting::with(['logoMedia', 'faviconMedia', 'heroBgMedia', 'philosophyBgMedia', 'contactBgMedia'])->first() ?? new SiteSetting([
             'primary_accent' => '#38BDF8',
             'accent_preset' => 'electric-blue',
             'background_color' => '#090B0E',
@@ -141,7 +141,11 @@ class PortfolioController extends Controller
         $sections = ContentSection::orderBy('display_order')->get()->keyBy('section_key');
 
         // Beyond Technology self-updatable gallery pulls latest uploaded gallery/library media
-        $beyondMedia = Media::orderByDesc('created_at')->limit(6)->get();
+        // Photos uploaded as section backgrounds stay out of the gallery
+        $beyondMedia = Media::where('directory', 'not like', 'media/backdrop/%')
+            ->orderByDesc('created_at')
+            ->limit(6)
+            ->get();
 
         // Only display social links that have a non-empty URL & active status
         $socialLinks = SocialLink::filledAndActive()->orderBy('display_order')->get();

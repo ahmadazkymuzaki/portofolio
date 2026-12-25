@@ -208,6 +208,52 @@ class PortfolioCmsTest extends TestCase
         $this->assertSame([], $disk->allFiles());
     }
 
+    public function test_section_background_photos_are_managed_from_appearance_settings(): void
+    {
+        Storage::fake('public');
+        $this->actingAs($this->admin);
+
+        $base = [
+            'primary_accent' => '#38BDF8',
+            'accent_preset' => 'electric-blue',
+            'background_color' => '#090B0E',
+            'typography' => 'Manrope',
+            'default_theme' => 'dark',
+            'website_status' => 'online',
+        ];
+
+        $this->get('/')->assertDontSee('section-photo', false);
+
+        $this->put('/admin/appearance', $base + [
+            'hero_bg_upload' => UploadedFile::fake()->image('gunung.jpg', 1200, 800),
+            'hero_bg_dim' => 50,
+            'hero_bg_position' => 'top',
+        ])->assertRedirect('/admin/appearance')->assertSessionHasNoErrors();
+
+        $photo = Media::firstOrFail();
+        $page = $this->get('/')->assertStatus(200);
+        $page->assertSee('--photo-dim: 0.5; --photo-position: top;', false);
+        $this->assertSame(1, substr_count($page->getContent(), 'class="section-photo"'));
+        $page->assertDontSee('class="gallery-item"', false);
+
+        // The admin form keeps the photo selected, and the same photo can be reused elsewhere.
+        $this->get('/admin/appearance')->assertStatus(200)->assertSee('gunung.jpg');
+        $this->put('/admin/appearance', $base + ['hero_bg_media_id' => $photo->id, 'contact_bg_media_id' => $photo->id])
+            ->assertSessionHasNoErrors();
+        $this->assertSame(2, substr_count($this->get('/')->getContent(), 'class="section-photo"'));
+
+        $this->delete("/admin/media/{$photo->id}")->assertSessionHasErrors('media_in_use');
+
+        $this->put('/admin/appearance', $base + ['hero_bg_media_id' => '', 'contact_bg_media_id' => ''])
+            ->assertSessionHasNoErrors();
+        $this->get('/')->assertDontSee('section-photo', false);
+
+        $this->put('/admin/appearance', $base + [
+            'hero_bg_upload' => UploadedFile::fake()->create('catatan.pdf', 10, 'application/pdf'),
+            'hero_bg_dim' => 5,
+        ])->assertSessionHasErrors(['hero_bg_upload', 'hero_bg_dim']);
+    }
+
     public function test_media_upload_svg_sanitization_and_reference_deletion_guard(): void
     {
         Storage::fake('public');

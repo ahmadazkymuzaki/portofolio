@@ -149,6 +149,8 @@
     window.portfolioReady = true;
   });
 
+  // Share of the frame height an image may travel. Must stay below its overscan in styles.css.
+  const PARALLAX_RANGE = { photo: 0.065, drawing: 0.04, backdrop: 0.13 };
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const hasMouse = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const motionOn = () => document.documentElement.classList.contains("motion");
@@ -252,7 +254,7 @@
       heroHeight = hero ? hero.offsetHeight : 0;
       frameBoxes = frames.map((el) => Object.assign(boxOf(el), {
         img: el.querySelector("img"),
-        range: el.dataset.parallaxFrame === "drawing" ? 0.04 : 0.065,
+        range: PARALLAX_RANGE[el.dataset.parallaxFrame] || PARALLAX_RANGE.photo,
       }));
       if (timeline) {
         track = boxOf(timeline);

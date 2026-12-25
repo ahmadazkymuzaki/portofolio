@@ -969,6 +969,101 @@ html[data-theme="light"] .btn.icon-only-btn svg.theme-icon-sun {
 }
 
 /* ==========================================================================
+   SECTION BACKGROUND PHOTOS (set in CMS > Appearance)
+   ========================================================================== */
+.has-photo {
+  position: relative;
+  isolation: isolate;
+}
+html[data-theme="dark"] .has-photo {
+  --text-secondary: #c6d0db;
+}
+html[data-theme="light"] .has-photo {
+  --text-secondary: #2b3846;
+  --accent-text: #034a73;
+}
+html[data-theme="light"][data-accent="burnt-orange"] .has-photo {
+  --accent-text: #7a2408;
+}
+
+.section-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+.section-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--photo-position, center);
+}
+.motion .section-photo[data-parallax-frame] img {
+  top: -14%;
+  height: 128%;
+}
+/* Even fade over the whole photo, adjustable in the CMS. */
+.section-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--bg-canvas);
+  opacity: var(--photo-dim, 0.35);
+}
+/* Extra fade behind the text column, so it stays readable on any photo. */
+.section-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--bg-canvas);
+  opacity: 0.68;
+}
+@media (min-width: 1041px) {
+  /* The stops follow the edge of the text column inside the centred container. */
+  .section-photo::after {
+    --fade: linear-gradient(90deg, #000 max(944px, calc(50% + 314px)), transparent 100%);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+  .hero-section .section-photo::after {
+    --fade: linear-gradient(
+      90deg,
+      #000 calc(50% - 60px),
+      rgba(0, 0, 0, 0.55) calc(50% + 90px),
+      rgba(0, 0, 0, 0.18) calc(50% + 250px),
+      transparent calc(50% + 420px)
+    );
+  }
+}
+
+.hero-section .section-photo {
+  height: min(100%, 100vh);
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+  mask-image: linear-gradient(#000 78%, transparent);
+}
+.has-photo .hero-frame,
+.has-photo .hero-portrait-col {
+  background: transparent;
+}
+.has-photo .hero-meta-rail {
+  background: var(--header-surface);
+}
+@media (min-width: 1041px) {
+  .hero-section.has-photo {
+    min-height: calc(100vh - 68px);
+    display: grid;
+    align-content: center;
+  }
+  .hero-section.has-photo > .container {
+    width: 100%;
+  }
+}
+/* ==========================================================================
    B. ABOUT ME
    ========================================================================== */
 .about-grid {

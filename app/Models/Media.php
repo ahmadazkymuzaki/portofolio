@@ -11,7 +11,10 @@ class Media extends Model
     use HasFactory;
 
     /** Widths in pixels of the WebP copies made by ImageVariantService. */
-    public const VARIANT_WIDTHS = [480, 960, 1600];
+    public const VARIANT_WIDTHS = [480, 960, 1600, 2400];
+
+    /** Largest copy opened in the lightbox. Originals above this width are left out of srcset. */
+    private const LARGE_WIDTH = 1600;
 
     protected $table = 'media';
 
@@ -59,7 +62,7 @@ class Media extends Model
         if ($candidates === []) {
             return null;
         }
-        if ($this->width && $this->width <= max(self::VARIANT_WIDTHS)) {
+        if ($this->width && $this->width <= self::LARGE_WIDTH) {
             $candidates[] = "{$this->url} {$this->width}w";
         }
 
@@ -68,7 +71,7 @@ class Media extends Model
 
     public function getLargeUrlAttribute(): string
     {
-        $width = max(self::VARIANT_WIDTHS);
+        $width = self::LARGE_WIDTH;
 
         return in_array($width, $this->existingVariantWidths(), true)
             ? $this->publicUrl($this->variantPath($width))
@@ -135,6 +138,12 @@ class Media extends Model
 
         if (SiteSetting::where('logo_media_id', $this->id)->orWhere('favicon_media_id', $this->id)->exists()) {
             $refs[] = 'Appearance Logo / Favicon';
+        }
+
+        foreach (SiteSetting::PHOTO_SECTIONS as $section => $label) {
+            if (SiteSetting::where("{$section}_bg_media_id", $this->id)->exists()) {
+                $refs[] = "{$label} Background Photo";
+            }
         }
 
         if (SeoSetting::where('og_media_id', $this->id)->exists()) {

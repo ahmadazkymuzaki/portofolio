@@ -16,6 +16,10 @@
   $philSec = $sections->get('philosophy');
   $contactSec = $sections->get('contact');
   $footerSec = $sections->get('footer');
+
+  $photos = collect(\App\Models\SiteSetting::PHOTO_SECTIONS)
+    ->map(fn ($label, $section) => $siteSettings->sectionPhoto($section))
+    ->all();
 @endphp
 <!DOCTYPE html>
 <html lang="id" data-theme="{{ $theme }}" data-accent="{{ $preset }}">
@@ -188,7 +192,8 @@
 
   <main id="mainContent">
     <!-- A. HERO SECTION -->
-    <section id="hero" class="hero-section">
+    <section id="hero" class="hero-section {{ $photos['hero'] ? 'has-photo' : '' }}">
+      @include('portfolio.partials.section-photo', ['photo' => $photos['hero'], 'eager' => true])
       <div class="container">
         <div class="hero-frame">
           <div class="hero-main-col">
@@ -630,7 +635,8 @@
 
     <!-- H. PERSONAL PHILOSOPHY -->
     @if($philSec && $philSec->is_visible)
-      <section id="philosophy" class="section-block">
+      <section id="philosophy" class="section-block {{ $photos['philosophy'] ? 'has-photo' : '' }}">
+        @include('portfolio.partials.section-photo', ['photo' => $photos['philosophy']])
         <div class="container">
           <div class="philosophy-box">
             <span class="section-index-label mono" data-reveal>{{ $philSec->section_label }}</span>
@@ -645,7 +651,8 @@
 
     <!-- I. CONTACT -->
     @if($contactSec && $contactSec->is_visible)
-      <section id="contact" class="section-block">
+      <section id="contact" class="section-block {{ $photos['contact'] ? 'has-photo' : '' }}">
+        @include('portfolio.partials.section-photo', ['photo' => $photos['contact']])
         <div class="container">
           <span class="section-index-label mono" data-reveal>{{ $contactSec->section_label }}</span>
           <h2 class="section-title" data-split="title">{{ $contactSec->heading }}</h2>

@@ -47,5 +47,6 @@ Mengacu pada arahan *Deep Black / Charcoal*, *Off White*, *Muted Gray*, dan satu
 - **Scroll halus**: Lenis hanya untuk pengguna mouse. Layar sentuh memakai scroll bawaan perangkat.
 - **Kemunculan bertahap**: `data-reveal` (naik), `data-reveal="wipe"` (terbuka dari samping), `data-split="title"` (judul per kata), `data-split="scroll"` (kalimat menyala mengikuti scroll).
 - **Parallax**: `data-drift` untuk lapisan hero, `data-parallax-frame` untuk gambar di dalam bingkai, `data-backdrop` untuk tanda registrasi di latar.
+- **Foto latar**: Hero, Philosophy, dan Contact, diatur dari CMS > Appearance. Lapisan pudar menjaga teks tetap terbaca di atas foto apa pun.
 - **Kursor**: cahaya aksen dan cincin yang mengikuti kursor, hanya untuk pengguna mouse.
 - **Batas aman**: semua gerak bergantung pada class `motion` di `<html>`. Class itu tidak dipasang untuk pengunjung yang memilih *reduced motion*, dan dilepas otomatis bila `portfolio.js` gagal dimuat.
