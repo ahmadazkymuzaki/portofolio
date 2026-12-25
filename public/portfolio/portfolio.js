@@ -43,21 +43,32 @@
       cursorEl.classList.add("hidden-motion");
     }
 
-    // 3. Mobile Navigation
+    // 3. Mobile Navigation (Toggles clean overlay drawer & hamburger/close icon)
     const mobBtn = document.getElementById("btnMobileMenu");
+    const navContainer = document.getElementById("primaryNavContainer");
     const navList = document.getElementById("primaryNavList");
-    if (mobBtn && navList) {
+    if (mobBtn && navContainer && navList) {
+      const closeNav = function () {
+        navContainer.classList.remove("is-open");
+        navList.classList.remove("is-open");
+        mobBtn.setAttribute("aria-expanded", "false");
+      };
+
       mobBtn.addEventListener("click", function () {
-        const open = navList.classList.toggle("is-open");
+        const open = navContainer.classList.toggle("is-open");
+        navList.classList.toggle("is-open", open);
         this.setAttribute("aria-expanded", String(open));
       });
+
       navList.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", function () {
-          if (navList.classList.contains("is-open")) {
-            navList.classList.remove("is-open");
-            mobBtn.setAttribute("aria-expanded", "false");
-          }
-        });
+        a.addEventListener("click", closeNav);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && navContainer.classList.contains("is-open")) {
+          closeNav();
+          mobBtn.focus();
+        }
       });
     }
 

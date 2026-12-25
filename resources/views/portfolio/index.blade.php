@@ -47,7 +47,7 @@
   <meta name="twitter:description" content="{{ $ogDesc }}" />
 
   <link rel="icon" href="{{ $faviconUrl }}" />
-  <link rel="stylesheet" href="{{ asset('portfolio/styles.css') }}" />
+  <link rel="stylesheet" href="{{ asset('portfolio/styles.css') }}?v={{ filemtime(public_path('portfolio/styles.css')) }}" />
 
   <style>
     body {
@@ -84,7 +84,7 @@
     <script type="application/ld+json">{!! json_encode($schemaData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
   @endif
 
-  <script src="{{ asset('portfolio/portfolio.js') }}" defer></script>
+  <script src="{{ asset('portfolio/portfolio.js') }}?v={{ filemtime(public_path('portfolio/portfolio.js')) }}" defer></script>
 </head>
 <body>
   <a href="#mainContent" class="skip-link">Skip to main content</a>
@@ -114,7 +114,7 @@
         </span>
       </a>
 
-      <nav class="nav-container" aria-label="Primary Navigation">
+      <nav id="primaryNavContainer" class="nav-container" aria-label="Primary Navigation">
         <ul id="primaryNavList" class="primary-nav-list mono">
           @if($siteSettings->show_nav_about && (! $aboutSec || $aboutSec->is_visible))
             <li><a href="#about">01_ABOUT</a></li>
@@ -144,33 +144,42 @@
         <button
           type="button"
           id="btnThemeSwitch"
-          class="btn theme-icon-btn"
+          class="btn icon-only-btn"
           aria-label="Switch color theme"
           title="Switch color theme"
         >
-          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4.5" />
-            <line x1="12" y1="2" x2="12" y2="4.5" />
-            <line x1="12" y1="19.5" x2="12" y2="22" />
-            <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
-            <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
-            <line x1="2" y1="12" x2="4.5" y2="12" />
-            <line x1="19.5" y1="12" x2="22" y2="12" />
-            <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
-            <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+            <line x1="12" y1="2.5" x2="12" y2="4.5" />
+            <line x1="12" y1="19.5" x2="12" y2="21.5" />
+            <line x1="5.28" y1="5.28" x2="6.7" y2="6.7" />
+            <line x1="17.3" y1="17.3" x2="18.72" y2="18.72" />
+            <line x1="2.5" y1="12" x2="4.5" y2="12" />
+            <line x1="19.5" y1="12" x2="21.5" y2="12" />
+            <line x1="5.28" y1="18.72" x2="6.7" y2="17.3" />
+            <line x1="17.3" y1="6.7" x2="18.72" y2="5.28" />
           </svg>
-          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
-            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
           </svg>
         </button>
         <button
           type="button"
           id="btnMobileMenu"
-          class="btn btn-compact mobile-menu-btn mono"
+          class="btn icon-only-btn mobile-menu-btn"
+          aria-label="Toggle navigation menu"
           aria-expanded="false"
-          aria-controls="primaryNavList"
+          aria-controls="primaryNavContainer"
         >
-          Menu
+          <svg class="menu-icon-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
         </button>
       </div>
     </div>
@@ -184,10 +193,11 @@
           <div class="hero-main-col">
             <div>
               <div class="founder-status-line mono">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>{{ $profile->professional_title }}</span>
-                <span>/</span>
-                <span>{{ $profile->location }}</span>
+                <span class="status-role-badge">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>{{ $profile->professional_title }}</span>
+                </span>
+                <span class="status-loc">{{ $profile->location }}</span>
               </div>
 
               <h1 class="hero-h1">
@@ -334,7 +344,7 @@
             </p>
           </div>
 
-          <div class="timeline-tabs" role="tablist" aria-label="Timeline Periods" style="grid-template-columns: repeat({{ min(4, max(1, $journeys->count())) }}, 1fr);">
+          <div class="timeline-tabs" role="tablist" aria-label="Timeline Periods" style="--journey-cols: {{ min(4, max(1, $journeys->count())) }};">
             @foreach($journeys as $idx => $j)
               <button
                 type="button"
