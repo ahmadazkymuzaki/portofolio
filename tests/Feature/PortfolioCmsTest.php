@@ -197,6 +197,19 @@ class PortfolioCmsTest extends TestCase
         $this->assertStringNotContainsString('<script>', $storedContent);
         $this->assertStringNotContainsString('onclick', $storedContent);
 
+        // Verify 20MB limit enforcement: > 4MB (5.2 MB SVG) succeeds, > 20MB (21.5 MB) is rejected
+        $largeSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><!-- ' . str_repeat('A', 5300000) . ' --><rect width="100" height="100" fill="#38bdf8"/></svg>';
+        $largeValidFile = UploadedFile::fake()->createWithContent('large-5mb-diagram.svg', $largeSvg);
+        $this->post('/admin/media', [
+            'files' => [$largeValidFile],
+        ])->assertRedirect('/admin/media')->assertSessionHasNoErrors();
+
+        $tooLargeFile = UploadedFile::fake()->create('oversized-raw.jpg', 21500, 'image/jpeg');
+
+        $this->post('/admin/media', [
+            'files' => [$tooLargeFile],
+        ])->assertSessionHasErrors('files.0');
+
         // Attach to Profile and verify deletion guard blocks unconfirmed deletion
         Profile::firstOrFail()->update(['profile_media_id' => $media->id]);
 

@@ -17,4 +17,4 @@ ${r?'Expression: "'+r+`"
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)
-*/window.Alpine=$t;$t.data("adminShell",()=>({sidebarOpen:!1,darkMode:localStorage.getItem("azky_cms_dark")==="true",init(){this.syncTheme()},toggleTheme(){this.darkMode=!this.darkMode,localStorage.setItem("azky_cms_dark",this.darkMode?"true":"false"),this.syncTheme()},syncTheme(){document.documentElement.classList.toggle("dark",this.darkMode)}}));$t.start();
+*/window.Alpine=$t;$t.data("adminShell",()=>({sidebarOpen:!1,actionsOpen:!1,darkMode:localStorage.getItem("azky_cms_dark")==="true",init(){this.syncTheme()},toggleTheme(){this.darkMode=!this.darkMode,localStorage.setItem("azky_cms_dark",this.darkMode?"true":"false"),this.syncTheme()},syncTheme(){document.documentElement.classList.toggle("dark",this.darkMode)}}));$t.start();

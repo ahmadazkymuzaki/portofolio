@@ -39,9 +39,9 @@ class AppearanceController extends Controller
             'website_status' => ['required', Rule::in(['online', 'maintenance'])],
             'logo_media_id' => ['nullable', 'exists:media,id'],
             'favicon_media_id' => ['nullable', 'exists:media,id'],
-            'logo_upload' => ['nullable', 'file', 'max:4096'],
-            'favicon_upload' => ['nullable', 'file', 'max:2048'],
-            'profile_upload' => ['nullable', 'file', 'max:4096'],
+            'logo_upload' => ['nullable', 'file', 'max:20480'],
+            'favicon_upload' => ['nullable', 'file', 'max:20480'],
+            'profile_upload' => ['nullable', 'file', 'max:20480'],
             'footer_title' => ['nullable', 'string', 'max:160'],
             'footer_tagline' => ['nullable', 'string', 'max:220'],
         ]);

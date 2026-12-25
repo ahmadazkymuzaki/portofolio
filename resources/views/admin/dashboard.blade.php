@@ -21,9 +21,9 @@
     </div>
   </div>
 
-  <!-- Clean Architectural Summary Strip (Shared 1px borders instead of floating cards) -->
-  <section aria-label="Content Summary Metrics" class="border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-charcoal-700">
-    <div class="p-5">
+  <!-- Clean Architectural Summary Strip (Shared 1px borders, clean 1-col on narrow mobile) -->
+  <section aria-label="Content Summary Metrics" class="border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-charcoal-700">
+    <div class="p-4 sm:p-5">
       <span class="block font-mono text-xs text-slate-500 dark:text-slate-400">PROJECTS (TOTAL / LIVE / DRAFT)</span>
       <div class="mt-2 text-2xl font-bold font-mono">
         {{ $totalProjects }}

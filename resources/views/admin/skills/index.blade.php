@@ -14,7 +14,7 @@
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
     <!-- Add Skill & Category Forms -->
     <div class="lg:col-span-4 space-y-6">
-      <section class="border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-6">
+      <section class="border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-4 sm:p-6">
         <h2 class="text-sm font-bold uppercase font-mono tracking-wider border-b border-slate-200 dark:border-charcoal-700 pb-2 mb-4">
           Add Technology Item
         </h2>
@@ -65,7 +65,7 @@
         </form>
       </section>
 
-      <section class="border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-6">
+      <section class="border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-4 sm:p-6">
         <h2 class="text-sm font-bold uppercase font-mono tracking-wider border-b border-slate-200 dark:border-charcoal-700 pb-2 mb-4">
           Add Category Group
         </h2>

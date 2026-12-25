@@ -26,7 +26,7 @@
     }"
     class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
   >
-    <form method="POST" action="{{ route('admin.appearance.update') }}" enctype="multipart/form-data" class="lg:col-span-7 border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-6 space-y-5">
+    <form method="POST" action="{{ route('admin.appearance.update') }}" enctype="multipart/form-data" class="lg:col-span-7 border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-4 sm:p-6 space-y-5">
       @csrf
       @method('PUT')
 
@@ -134,7 +134,7 @@
     </form>
 
     <!-- Live Interactive Preview Panel -->
-    <section class="lg:col-span-5 border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-6 space-y-4">
+    <section class="lg:col-span-5 border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-4 sm:p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-200 dark:border-charcoal-700 pb-2">
         <h2 class="text-sm font-bold uppercase font-mono tracking-wider">Live Visual Token Preview</h2>
         <span class="font-mono text-xs text-slate-500" x-text="font"></span>

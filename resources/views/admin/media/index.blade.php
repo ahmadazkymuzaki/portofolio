@@ -12,13 +12,13 @@
   </div>
 
   <!-- Multi-file Upload Bar -->
-  <section class="border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-6">
-    <h2 class="text-sm font-bold uppercase font-mono tracking-wider mb-3">Upload New Media (JPG, JPEG, PNG, WEBP, Sanitized SVG)</h2>
+  <section class="border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-4 sm:p-6">
+    <h2 class="text-xs sm:text-sm font-bold uppercase font-mono tracking-wider mb-3">Upload New Media (JPG, JPEG, PNG, WEBP, Sanitized SVG)</h2>
     <form method="POST" action="{{ route('admin.media.store') }}" enctype="multipart/form-data" class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
       @csrf
-      <div class="sm:col-span-5">
-        <label for="media_files" class="block text-xs font-semibold mb-1.5">Select One or Multiple Files (Max 4 MB each)</label>
-        <input id="media_files" name="files[]" type="file" multiple required accept=".jpg,.jpeg,.png,.webp,.svg" class="w-full text-xs" />
+      <div class="sm:col-span-5 min-w-0">
+        <label for="media_files" class="block text-xs font-semibold mb-1.5">Select One or Multiple Files (Max 20 MB each)</label>
+        <input id="media_files" name="files[]" type="file" multiple required accept=".jpg,.jpeg,.png,.webp,.svg" class="block w-full max-w-full text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:min-h-[38px] file:px-3 file:py-1.5 file:rounded file:border file:border-slate-300 dark:file:border-charcoal-700 file:bg-slate-50 dark:file:bg-charcoal-800 file:text-xs file:font-semibold file:text-slate-800 dark:file:text-slate-200" />
       </div>
       <div class="sm:col-span-5">
         <label for="default_alt" class="block text-xs font-semibold mb-1.5">Default Alt Text / Caption (Optional)</label>
@@ -33,23 +33,25 @@
   </section>
 
   <!-- Search & Type Filter -->
-  <section class="flex flex-wrap items-center justify-between gap-3">
-    <form method="GET" action="{{ route('admin.media.index') }}" class="flex flex-wrap items-center gap-2">
+  <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <form method="GET" action="{{ route('admin.media.index') }}" class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
       <label for="media_q" class="sr-only">Search Media</label>
-      <input id="media_q" name="q" type="search" value="{{ request('q') }}" placeholder="Search title, filename, or alt..." class="min-h-[44px] px-3 border border-slate-300 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 rounded text-sm w-64" />
-      <label for="media_type" class="sr-only">Filter by Extension</label>
-      <select id="media_type" name="type" class="min-h-[44px] px-3 border border-slate-300 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 rounded text-sm font-mono">
-        <option value="">All Types</option>
-        @foreach(['jpg', 'jpeg', 'png', 'webp', 'svg'] as $ext)
-          <option value="{{ $ext }}" @selected(request('type') === $ext)>{{ strtoupper($ext) }}</option>
-        @endforeach
-      </select>
-      <button type="submit" class="min-h-[44px] px-4 border border-slate-300 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 rounded text-xs font-semibold">
-        Filter
-      </button>
-      @if(request('q') || request('type'))
-        <a href="{{ route('admin.media.index') }}" class="min-h-[44px] px-3 inline-flex items-center text-xs font-semibold text-sky-600">Reset</a>
-      @endif
+      <input id="media_q" name="q" type="search" value="{{ request('q') }}" placeholder="Search title, filename, or alt..." class="min-h-[44px] px-3 border border-slate-300 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 rounded text-sm w-full sm:w-64" />
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <label for="media_type" class="sr-only">Filter by Extension</label>
+        <select id="media_type" name="type" class="flex-1 sm:flex-none min-h-[44px] px-3 border border-slate-300 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 rounded text-sm font-mono">
+          <option value="">All Types</option>
+          @foreach(['jpg', 'jpeg', 'png', 'webp', 'svg'] as $ext)
+            <option value="{{ $ext }}" @selected(request('type') === $ext)>{{ strtoupper($ext) }}</option>
+          @endforeach
+        </select>
+        <button type="submit" class="min-h-[44px] px-4 border border-slate-300 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 rounded text-xs font-semibold">
+          Filter
+        </button>
+        @if(request('q') || request('type'))
+          <a href="{{ route('admin.media.index') }}" class="min-h-[44px] px-3 inline-flex items-center text-xs font-semibold text-sky-600">Reset</a>
+        @endif
+      </div>
     </form>
     <div class="font-mono text-xs text-slate-500">
       Total: {{ $mediaItems->total() }} file(s)

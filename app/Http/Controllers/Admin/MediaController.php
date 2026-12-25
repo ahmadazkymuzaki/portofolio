@@ -35,8 +35,10 @@ class MediaController extends Controller
     {
         $request->validate([
             'files' => ['required', 'array', 'min:1'],
-            'files.*' => ['required', 'file', 'max:4096'],
+            'files.*' => ['required', 'file', 'max:20480'],
             'alt_text' => ['nullable', 'string', 'max:180'],
+        ], [
+            'files.*.max' => 'Each uploaded file must not exceed 20 MB (20,480 KB).',
         ]);
 
         $count = 0;

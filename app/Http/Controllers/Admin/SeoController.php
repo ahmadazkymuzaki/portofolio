@@ -38,7 +38,7 @@ class SeoController extends Controller
             'og_title' => ['nullable', 'string', 'max:180'],
             'og_description' => ['nullable', 'string', 'max:500'],
             'og_media_id' => ['nullable', 'exists:media,id'],
-            'og_upload' => ['nullable', 'file', 'max:4096'],
+            'og_upload' => ['nullable', 'file', 'max:20480'],
             'twitter_card' => ['required', 'in:summary,summary_large_image'],
             'robots_meta' => ['required', 'string', 'max:80'],
             'custom_robots_txt' => ['nullable', 'string', 'max:2000'],

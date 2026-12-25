@@ -40,7 +40,7 @@ class ProfileController extends Controller
             'company_name' => ['nullable', 'string', 'max:160'],
             'positioning_items' => ['nullable', 'string', 'max:2000'],
             'profile_media_id' => ['nullable', 'exists:media,id'],
-            'profile_photo' => ['nullable', 'file', 'max:4096'],
+            'profile_photo' => ['nullable', 'file', 'max:20480'],
             'edu_school' => ['nullable', 'array'],
             'edu_school.*' => ['nullable', 'string', 'max:200'],
             'edu_program' => ['nullable', 'array'],

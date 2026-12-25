@@ -13,7 +13,7 @@
 
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
     <!-- Add New Milestone Form -->
-    <section class="lg:col-span-4 border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-6">
+    <section class="lg:col-span-4 border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-4 sm:p-6">
       <h2 class="text-sm font-bold uppercase font-mono tracking-wider border-b border-slate-200 dark:border-charcoal-700 pb-2 mb-4">
         Add Journey Entry
       </h2>

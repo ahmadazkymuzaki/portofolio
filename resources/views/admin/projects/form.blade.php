@@ -34,7 +34,7 @@
       @method('PUT')
     @endif
 
-    <div class="lg:col-span-8 border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-6 space-y-5">
+    <div class="lg:col-span-8 border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-4 sm:p-6 space-y-5">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label for="title" class="block text-xs font-semibold mb-1.5">Project Title</label>
@@ -104,7 +104,7 @@
 
     <!-- Right Column: Publishing, Status & Media -->
     <div class="lg:col-span-4 space-y-6">
-      <div class="border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-6 space-y-4">
+      <div class="border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-4 sm:p-6 space-y-4">
         <h2 class="text-sm font-bold uppercase font-mono tracking-wider border-b border-slate-200 dark:border-charcoal-700 pb-2">
           Publishing &amp; Status
         </h2>
@@ -139,7 +139,7 @@
       </div>
 
       <!-- Featured Image & Schematic Fallback -->
-      <div class="border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-6 space-y-4">
+      <div class="border border-slate-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 p-4 sm:p-6 space-y-4">
         <h2 class="text-sm font-bold uppercase font-mono tracking-wider border-b border-slate-200 dark:border-charcoal-700 pb-2">
           Featured Visual &amp; Gallery
         </h2>
