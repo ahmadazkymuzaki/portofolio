@@ -208,6 +208,25 @@ class PortfolioCmsTest extends TestCase
         $this->assertSame([], $disk->allFiles());
     }
 
+    public function test_beyond_gallery_leaves_out_project_images(): void
+    {
+        Storage::fake('public');
+        $this->actingAs($this->admin);
+
+        $this->post('/admin/media', ['files' => [
+            UploadedFile::fake()->image('hutan.jpg', 600, 400),
+            UploadedFile::fake()->image('tangkapan-layar.jpg', 600, 300),
+        ]])->assertRedirect('/admin/media');
+        $this->assertSame(2, substr_count($this->get('/')->getContent(), 'class="gallery-item"'));
+
+        $screenshot = Media::where('original_name', 'tangkapan-layar.jpg')->firstOrFail();
+        Project::published()->firstOrFail()->update(['featured_media_id' => $screenshot->id]);
+
+        $page = $this->get('/')->assertSee('data-lightbox-title="hutan"', false);
+        $page->assertDontSee('data-lightbox-title="tangkapan-layar"', false);
+        $page->assertSee('data-parallax-frame="screenshot"', false);
+    }
+
     public function test_section_background_photos_are_managed_from_appearance_settings(): void
     {
         Storage::fake('public');

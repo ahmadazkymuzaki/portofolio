@@ -150,7 +150,7 @@
   });
 
   // Share of the frame height an image may travel. Must stay below its overscan in styles.css.
-  const PARALLAX_RANGE = { photo: 0.065, drawing: 0.04, backdrop: 0.13 };
+  const PARALLAX_RANGE = { photo: 0.065, drawing: 0.04, screenshot: 0.03, backdrop: 0.13 };
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const hasMouse = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const motionOn = () => document.documentElement.classList.contains("motion");

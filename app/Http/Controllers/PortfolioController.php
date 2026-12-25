@@ -7,6 +7,7 @@ use App\Models\Journey;
 use App\Models\Media;
 use App\Models\Profile;
 use App\Models\Project;
+use App\Models\ProjectImage;
 use App\Models\SeoSetting;
 use App\Models\SiteSetting;
 use App\Models\SkillCategory;
@@ -141,8 +142,11 @@ class PortfolioController extends Controller
         $sections = ContentSection::orderBy('display_order')->get()->keyBy('section_key');
 
         // Beyond Technology self-updatable gallery pulls latest uploaded gallery/library media
-        // Photos uploaded as section backgrounds stay out of the gallery
+        // Section backgrounds and project images stay out of the gallery
         $beyondMedia = Media::where('directory', 'not like', 'media/backdrop/%')
+            ->where('directory', 'not like', 'media/projects/%')
+            ->whereNotIn('id', Project::withTrashed()->whereNotNull('featured_media_id')->select('featured_media_id'))
+            ->whereNotIn('id', ProjectImage::whereNotNull('media_id')->select('media_id'))
             ->orderByDesc('created_at')
             ->limit(6)
             ->get();

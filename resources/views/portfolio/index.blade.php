@@ -468,7 +468,7 @@
               @endphp
               <article class="project-row">
                 <div class="project-num mono" data-reveal>{{ $numStr }}</div>
-                <div class="project-preview-box" data-reveal="wipe" data-parallax-frame="{{ $proj->featuredMedia ? 'photo' : 'drawing' }}">
+                <div class="project-preview-box" data-reveal="wipe" data-parallax-frame="{{ $proj->featuredMedia ? 'screenshot' : 'drawing' }}">
                   <img
                     src="{{ $imgSrc }}"
                     @if(optional($proj->featuredMedia)->srcset) srcset="{{ $proj->featuredMedia->srcset }}" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 80vw, 340px" @endif

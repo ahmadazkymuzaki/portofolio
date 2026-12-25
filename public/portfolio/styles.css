@@ -619,8 +619,13 @@ html[data-theme="light"] .btn.icon-only-btn svg.theme-icon-sun {
 .motion [data-parallax-frame="drawing"] {
   background: #0c1015;
 }
-.motion [data-parallax-frame="drawing"] img {
+.motion [data-parallax-frame="drawing"] img,
+.motion [data-parallax-frame="screenshot"] img {
   height: 100%;
+}
+/* Screenshots are shown whole, since cropping cuts off interface text. */
+.project-preview-box[data-parallax-frame="screenshot"] img {
+  object-fit: contain;
 }
 /* Centres the 14% overscan. margin-top percentages follow the frame width, so portrait frames need their own value. */
 .motion .portrait-aspect[data-parallax-frame] img {
@@ -992,6 +997,10 @@ html[data-theme="light"][data-accent="burnt-orange"] .has-photo {
   z-index: -1;
   overflow: hidden;
   background: var(--bg-canvas);
+  /* Opaque mask: blends photo and fades as one layer. Without it the moving photo is drawn
+     on its own layer and shows as a bright line along the section edge. */
+  -webkit-mask-image: linear-gradient(#000, #000);
+  mask-image: linear-gradient(#000, #000);
 }
 .section-photo img {
   position: absolute;
