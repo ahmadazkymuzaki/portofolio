@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Ganti domain placeholder di bawah dengan domain produksi resmi saat deploy
+Sitemap: https://ahmadazkymuzaki.example.com/sitemap.xml

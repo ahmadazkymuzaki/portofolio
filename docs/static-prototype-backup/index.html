@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" data-accent="electric-blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmad Azky Muzaki | Founder MediaTech Digital &amp; Software Developer</title>
+  <meta
+    name="description"
+    content="Personal branding platform of Ahmad Azky Muzaki: Technology Entrepreneur, Founder &amp; CEO of MediaTech Digital, Software &amp; System Developer, and Network Infrastructure Enthusiast."
+  />
+  <meta name="author" content="Ahmad Azky Muzaki" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="Ahmad Azky Muzaki | Building Technology. Creating Possibilities." />
+  <meta
+    property="og:description"
+    content="Technology Entrepreneur, Founder &amp; CEO of MediaTech Digital, exploring software development, SaaS architecture, and fiber network infrastructure."
+  />
+  <meta property="og:site_name" content="Ahmad Azky Muzaki" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ahmad Azky Muzaki | Founder MediaTech Digital" />
+  <meta
+    name="twitter:description"
+    content="Exploring the intersection of software, digital infrastructure, and business technology solutions."
+  />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <!-- Structured Data (Schema.org Person) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ahmad Azky Muzaki",
+      "jobTitle": "Founder & CEO of MediaTech Digital",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "ID"
+      },
+      "alumniOf": [
+        {
+          "@type": "EducationalOrganization",
+          "name": "SMKN Jateng Purbalingga"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Institut Teknologi Tangerang Selatan"
+        }
+      ],
+      "knowsAbout": [
+        "Software Development",
+        "Network Infrastructure",
+        "Fiber Optic Network",
+        "MikroTik RouterOS",
+        "SaaS Architecture"
+      ]
+    }
+  </script>
+
+  <script src="data/portfolio-data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <div id="cursorFollower" class="cursor-follower" aria-hidden="true"></div>
+
+  <!-- ARCHITECTURAL HEADER -->
+  <header class="site-header">
+    <div class="container header-bar">
+      <a href="#hero" class="brand-link">
+        <span id="brandMonogram" class="brand-monogram mono">AZ</span>
+        <span class="brand-text-wrap">
+          <span id="brandFullName" class="brand-name">AHMAD AZKY MUZAKI</span>
+          <span class="brand-role mono">FOUNDER // MEDIATECH DIGITAL</span>
+        </span>
+      </a>
+
+      <nav class="nav-container" aria-label="Primary Navigation">
+        <ul id="primaryNavList" class="primary-nav-list mono">
+          <li><a href="#about">01_ABOUT</a></li>
+          <li><a href="#journey">02_JOURNEY</a></li>
+          <li><a href="#expertise">03_DOMAINS</a></li>
+          <li><a href="#projects">04_PROJECTS</a></li>
+          <li><a href="#stack">05_STACK</a></li>
+          <li><a href="#beyond">06_BEYOND</a></li>
+          <li><a href="#contact">07_CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="btnOpenCmsHeader" class="btn btn-compact mono">
+          CMS
+        </button>
+        <button type="button" id="btnMotionSwitch" class="btn btn-compact mono" aria-pressed="false">
+          Motion: On
+        </button>
+        <button type="button" id="btnThemeSwitch" class="btn btn-compact mono">
+          Theme: Dark
+        </button>
+        <button
+          type="button"
+          id="btnMobileMenu"
+          class="btn btn-compact mobile-menu-btn mono"
+          aria-expanded="false"
+          aria-controls="primaryNavList"
+        >
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- A. HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-frame">
+          <div class="hero-main-col">
+            <div>
+              <div class="founder-status-line mono">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="heroStatusRole">Founder &amp; CEO of MediaTech Digital</span>
+                <span>/</span>
+                <span>Indonesia</span>
+              </div>
+
+              <h1 class="hero-h1">
+                <span id="heroHeadline1" style="display:block;">Building Technology.</span>
+                <span id="heroHeadline2">Creating </span><span id="heroHeadlineAccent" class="accent-word">Possibilities.</span>
+              </h1>
+
+              <p id="heroSubheadline" class="hero-subheadline">
+                I'm Ahmad Azky Muzaki, a technology enthusiast, entrepreneur, and builder exploring the intersection of software, digital infrastructure, and innovation.
+              </p>
+
+              <div class="hero-cta-row">
+                <a href="#journey" class="btn btn-accent">Explore My Journey</a>
+                <a href="#projects" class="btn">View Projects</a>
+              </div>
+            </div>
+
+            <a href="#about" class="scroll-cue mono">
+              <span class="scroll-line" aria-hidden="true"></span>
+              <span>SCROLL TO STORY</span>
+            </a>
+          </div>
+
+          <div class="hero-portrait-col">
+            <div id="heroReticleBox" class="reticle-box">
+              <div class="portrait-aspect">
+                <img
+                  id="heroProfileImg"
+                  width="440"
+                  height="550"
+                  fetchpriority="high"
+                  alt="Placeholder foto profil profesional Ahmad Azky Muzaki"
+                  src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 550' width='440' height='550'%3E%3Crect width='440' height='550' fill='%2311161d'/%3E%3Ccircle cx='220' cy='215' r='64' fill='%231a232e' stroke='%2338bdf8' stroke-width='1.5'/%3E%3Cpath d='M110 440 C110 355 330 355 330 440 Z' fill='%231a232e' stroke='%23313e4f' stroke-width='1.5'/%3E%3Ctext x='220' y='225' text-anchor='middle' fill='%23f2f5f8' font-family='monospace' font-size='28' font-weight='bold'%3EAZ%3C/text%3E%3C/svg%3E"
+                />
+              </div>
+              <div class="portrait-footer mono">
+                <span id="portraitTagLabel">PROFILE PHOTO PLACEHOLDER</span>
+                <button type="button" id="btnOpenCmsPortrait" class="btn btn-compact mono">
+                  Replace Photo
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside id="heroMetaRail" class="hero-meta-rail" aria-label="Founder Quick Profile"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. ABOUT ME -->
+    <section id="about" class="section-block">
+      <div class="container reveal-block">
+        <div class="about-grid">
+          <div>
+            <span class="section-index-label mono">01 / ABOUT ME</span>
+            <h2 id="aboutTitle" class="section-title">More Than Just a Developer.</h2>
+            <ul id="positioningList" class="positioning-list" aria-label="Personal Positioning"></ul>
+          </div>
+
+          <div>
+            <div id="aboutNarrative" class="narrative-prose"></div>
+            <div id="aboutPillars" class="about-pillars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. MY JOURNEY -->
+    <section id="journey" class="section-block">
+      <div class="container reveal-block">
+        <div class="journey-header-row">
+          <div>
+            <span class="section-index-label mono">02 / MY JOURNEY</span>
+            <h2 id="journeyTitle" class="section-title">A Non-Linear Path Into Technology.</h2>
+          </div>
+          <p id="journeyNote" style="max-width:46ch;font-size:0.86rem;color:var(--text-secondary);"></p>
+        </div>
+
+        <div id="journeyTabs" class="timeline-tabs" role="tablist" aria-label="Timeline Periods"></div>
+
+        <div class="timeline-layout">
+          <div id="journeySpotlight" class="timeline-spotlight" role="tabpanel" aria-live="polite"></div>
+          <div id="journeyTrack" class="timeline-vertical-track" aria-label="Chronological Summary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. WHAT I DO -->
+    <section id="expertise" class="section-block">
+      <div class="container reveal-block">
+        <span class="section-index-label mono">03 / WHAT I DO</span>
+        <h2 id="whatIDoTitle" class="section-title">Core Domains &amp; Capabilities.</h2>
+        <div id="domainsMatrix" class="domains-matrix"></div>
+      </div>
+    </section>
+
+    <!-- E. FEATURED PROJECTS -->
+    <section id="projects" class="section-block">
+      <div class="container reveal-block">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;">
+          <div>
+            <span class="section-index-label mono">04 / FEATURED PROJECTS</span>
+            <h2 class="section-title">Systems, SaaS &amp; Network Platforms.</h2>
+          </div>
+          <p style="max-width:48ch;font-size:0.9rem;color:var(--text-secondary);">
+            Proyek perangkat lunak, ekosistem layanan digital, dan otomasi infrastruktur jaringan yang sedang dibangun maupun dikembangkan.
+          </p>
+        </div>
+
+        <div id="projectsContainer" class="projects-list"></div>
+      </div>
+    </section>
+
+    <!-- F. TECHNOLOGY STACK -->
+    <section id="stack" class="section-block">
+      <div class="container reveal-block">
+        <span class="section-index-label mono">05 / TECHNOLOGY STACK</span>
+        <h2 id="stackTitle" class="section-title">Tools, Languages &amp; Infrastructure.</h2>
+        <p id="stackSubtitle" style="max-width:60ch;color:var(--text-secondary);margin-top:10px;"></p>
+
+        <div id="stackFilterBar" class="stack-filter-bar" role="group" aria-label="Filter Technology Stack"></div>
+        <div id="techWallContainer" class="tech-wall"></div>
+      </div>
+    </section>
+
+    <!-- G. BEYOND TECHNOLOGY -->
+    <section id="beyond" class="section-block">
+      <div class="container reveal-block">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
+          <div>
+            <span class="section-index-label mono">06 / BEYOND TECHNOLOGY</span>
+            <h2 id="beyondTitle" class="section-title">Curiosity Outside the Terminal.</h2>
+            <p id="beyondIntro" style="max-width:58ch;color:var(--text-secondary);margin-top:10px;"></p>
+          </div>
+          <button type="button" id="btnOpenCmsGallery" class="btn btn-accent">
+            Update Gallery Photos
+          </button>
+        </div>
+
+        <div class="beyond-split">
+          <ul id="beyondInterestsList" class="interests-list"></ul>
+
+          <div>
+            <!-- Data UI States: Loading, Error, Empty (R-27) -->
+            <div id="galleryLoadingState" class="state-notice hidden" role="status" aria-live="polite">
+              <strong>Processing visual asset...</strong>
+              <p style="font-size:0.86rem;color:var(--text-secondary);">Preparing image for the personal gallery.</p>
+            </div>
+
+            <div id="galleryErrorState" class="state-notice is-error hidden" role="alert">
+              <strong id="galleryErrorTitle">Unable to load image.</strong>
+              <p id="galleryErrorDesc" style="font-size:0.86rem;margin-top:4px;"></p>
+              <button type="button" id="btnDismissGalError" class="btn btn-compact" style="margin-top:10px;">
+                Dismiss Notice
+              </button>
+            </div>
+
+            <div id="galleryEmptyState" class="state-notice hidden" role="status">
+              <strong>No photos in the gallery yet.</strong>
+              <p style="font-size:0.88rem;color:var(--text-secondary);margin:6px 0 12px;">
+                Upload photography, drone shots, or hardware lab photos via the Content Manager, or restore the starter placeholders.
+              </p>
+              <button type="button" id="btnRestoreGallery" class="btn btn-compact">
+                Restore Starter Placeholders
+              </button>
+            </div>
+
+            <div id="beyondGalleryGrid" class="gallery-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- H. PERSONAL PHILOSOPHY -->
+    <section id="philosophy" class="section-block">
+      <div class="container reveal-block">
+        <div class="philosophy-box">
+          <span class="section-index-label mono">07 / PERSONAL PHILOSOPHY</span>
+          <h2 id="philosophyHeadline" class="philosophy-headline">Stay Curious. Keep Building.</h2>
+          <div id="philosophyBody" class="philosophy-quote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- I. CONTACT -->
+    <section id="contact" class="section-block">
+      <div class="container reveal-block">
+        <span class="section-index-label mono">08 / CONTACT</span>
+        <h2 id="contactHeadline" class="section-title">Have an Idea? Let's Build Something.</h2>
+        <p id="contactSubtitle" style="max-width:64ch;color:var(--text-secondary);margin-top:12px;"></p>
+
+        <div class="contact-grid">
+          <div id="contactChannelsList" class="channels-table"></div>
+
+          <div class="panel-form">
+            <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:14px;">Start a Conversation</h3>
+            <div id="contactFormNotice" class="state-notice hidden" role="status" aria-live="polite"></div>
+
+            <form id="directContactForm" novalidate>
+              <div class="form-field">
+                <label for="contactName">Your Name</label>
+                <input id="contactName" type="text" required placeholder="Full name or organization" />
+              </div>
+              <div class="form-field">
+                <label for="contactEmail">Email Address</label>
+                <input id="contactEmail" type="email" required placeholder="name@domain.com" />
+              </div>
+              <div class="form-field">
+                <label for="contactMessage">Project or Collaboration Brief</label>
+                <textarea
+                  id="contactMessage"
+                  rows="4"
+                  required
+                  placeholder="Share your software, network infrastructure, or digital product idea..."
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-accent" style="width:100%;">
+                Send Inquiry
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong>Ahmad Azky Muzaki</strong> <span class="mono">/ Founder &amp; CEO, MediaTech Digital</span>
+      </div>
+      <div class="mono">INDONESIA // DATA-DRIVEN CONFIG &amp; SELF-UPDATABLE CMS</div>
+    </div>
+  </footer>
+
+  <!-- PROJECT SPECIFICATION & PHOTO LIGHTBOX DIALOG -->
+  <dialog id="projectDetailModal" class="app-dialog" aria-labelledby="projModalTitle">
+    <div class="dialog-header">
+      <h3 id="projModalTitle" style="font-size:1.15rem;font-weight:800;"></h3>
+      <button type="button" id="btnCloseProjModal" class="btn btn-compact mono">Close (Esc)</button>
+    </div>
+    <div id="projModalBody" class="dialog-content"></div>
+  </dialog>
+
+  <!-- CONTENT MANAGER (CMS) DIALOG -->
+  <dialog id="cmsDrawer" class="app-dialog" aria-labelledby="cmsDrawerTitle">
+    <div class="dialog-header">
+      <div>
+        <h3 id="cmsDrawerTitle" style="font-size:1.15rem;font-weight:800;">Portfolio Content Manager</h3>
+        <p class="mono" style="font-size:0.74rem;color:var(--text-secondary);">
+          Synced with data/portfolio-data.js &amp; browser storage
+        </p>
+      </div>
+      <button type="button" id="btnCloseCms" class="btn btn-compact mono">Close (Esc)</button>
+    </div>
+
+    <div class="dialog-content">
+      <div id="cmsFeedbackBanner" class="state-notice hidden" role="status" aria-live="polite"></div>
+
+      <div class="cms-tabs">
+        <button type="button" id="cmsTabBtn-profile" class="btn btn-compact btn-accent">1. Profile &amp; Accent</button>
+        <button type="button" id="cmsTabBtn-gallery" class="btn btn-compact">2. Beyond Tech Gallery</button>
+        <button type="button" id="cmsTabBtn-links" class="btn btn-compact">3. Contact Links</button>
+        <button type="button" id="cmsTabBtn-inbox" class="btn btn-compact">4. Messages Inbox</button>
+      </div>
+
+      <!-- Pane 1: Profile Photo & Accent Preset -->
+      <div id="cmsPane-profile">
+        <form id="cmsProfileForm">
+          <div class="form-field">
+            <label for="cmsAccentSelect">Accent Color Preset (Design Direction)</label>
+            <select id="cmsAccentSelect">
+              <option value="electric-blue">Electric Blue (#38BDF8)</option>
+              <option value="burnt-orange">Burnt Orange (#F97316)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cmsRoleInput">Status / Title</label>
+            <input id="cmsRoleInput" type="text" />
+          </div>
+          <div class="form-field">
+            <label for="cmsLocInput">Location</label>
+            <input id="cmsLocInput" type="text" />
+          </div>
+          <div class="form-field">
+            <label for="cmsProfileFileInput">Upload Professional Profile Photo (JPG, PNG, WEBP max 3.5 MB)</label>
+            <input id="cmsProfileFileInput" type="file" accept="image/jpeg,image/png,image/webp" />
+          </div>
+          <button type="submit" class="btn btn-accent">Apply Profile &amp; Theme Changes</button>
+        </form>
+      </div>
+
+      <!-- Pane 2: Self-Updatable Beyond Tech Gallery -->
+      <div id="cmsPane-gallery" class="hidden">
+        <form id="cmsGalleryForm" style="margin-bottom:24px;" novalidate>
+          <div class="form-field">
+            <label for="cmsGalTitle">Photo Title</label>
+            <input id="cmsGalTitle" type="text" required placeholder="e.g. Aerial Ridge Mapping / Server Rack Setup" />
+          </div>
+          <div class="form-field">
+            <label for="cmsGalTag">Interest Category</label>
+            <select id="cmsGalTag">
+              <option value="Photography & Videography">Photography &amp; Videography</option>
+              <option value="Drone Technology">Drone Technology</option>
+              <option value="Exploring New Technology">Exploring New Technology</option>
+              <option value="Digital Creativity">Digital Creativity</option>
+              <option value="Learning & Experimentation">Learning &amp; Experimentation</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cmsGalleryFileInput">Choose Photo File (JPG, PNG, WEBP)</label>
+            <input id="cmsGalleryFileInput" type="file" accept="image/jpeg,image/png,image/webp" />
+          </div>
+          <div class="form-field">
+            <label for="cmsGalCaption">Caption</label>
+            <textarea id="cmsGalCaption" rows="2" required placeholder="Context behind this visual..."></textarea>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="submit" class="btn btn-accent">Add Photo to Gallery</button>
+            <button type="button" id="btnClearGalleryCms" class="btn">Clear All (Test Empty State)</button>
+          </div>
+        </form>
+
+        <h4 class="mono" style="font-size:0.8rem;color:var(--accent-text);margin-bottom:8px;">CURRENT GALLERY ITEMS</h4>
+        <div id="cmsGalleryList"></div>
+      </div>
+
+      <!-- Pane 3: Contact & Social Links -->
+      <div id="cmsPane-links" class="hidden">
+        <form id="cmsLinksForm">
+          <div id="cmsLinksFields"></div>
+          <button type="submit" class="btn btn-accent">Save Contact Channels</button>
+        </form>
+      </div>
+
+      <!-- Pane 4: Messages Inbox -->
+      <div id="cmsPane-inbox" class="hidden">
+        <div id="cmsInboxContainer"></div>
+      </div>
+
+      <div style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border-grid);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;">
+        <button type="button" id="btnExportConfig" class="btn">Download Updated portfolio-data.js</button>
+        <button type="button" id="btnResetAllConfig" class="btn">Reset to Default Config</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
